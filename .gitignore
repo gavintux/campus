@@ -1,0 +1,33 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Backups & temp files
+*.bak
+*.bak_*
+*-bak
+*-bak.*
+*_bak*
+*.tmp
+
+# Credentials & Secrets (NEVER commit)
+**/credentials.json
+**/token.json
+.env
+.env.*
+
+# Campus Sensitive Student & Parent Data (Guardrail against accidental public commits)
+02領域/學生檔案/
+02領域/親師溝通/
+02領域/班級經營/
+00inbox/campus/
+00inbox/_archive/campus/
+Attachment/students/

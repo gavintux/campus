@@ -1,0 +1,120 @@
+filters:
+  and:
+    - file.ext == "md"
+    - '!file.name.contains("Template")'
+    - note.categories.contains(link("Students"))
+formulas:
+  days_since_care: 'if(last, (today() - date(last)).days.round(0), 999)'
+  days_since_parent: 'if(last_parent_contact, (today() - date(last_parent_contact)).days.round(0), "")'
+  interaction_count: 'if(interaction_dates, list(interaction_dates).length, 0)'
+properties:
+  file.name:
+    displayName: 學生
+  note.student_code:
+    displayName: 座號代號
+  note.class_ref:
+    displayName: 班級
+  note.care_level:
+    displayName: 關注等級
+  note.strengths:
+    displayName: 優勢亮點
+  note.learning_style:
+    displayName: 學習風格
+  note.guardian:
+    displayName: 主要家長
+  note.last:
+    displayName: 最近互動
+  note.last_parent_contact:
+    displayName: 最近親師
+  note.status:
+    displayName: 狀態
+  note.description:
+    displayName: 一句話特質
+  formula.days_since_care:
+    displayName: 未互動天數
+  formula.days_since_parent:
+    displayName: 未親師天數
+  formula.interaction_count:
+    displayName: 互動次數
+views:
+  - type: table
+    name: 隱形學生關懷雷達
+    filters:
+      and:
+        - note.status == "active"
+    order:
+      - student_code
+      - file.name
+      - class_ref
+      - care_level
+      - formula.days_since_care
+      - last
+      - formula.interaction_count
+      - strengths
+      - description
+    sort:
+      - property: formula.days_since_care
+        direction: DESC
+      - property: student_code
+        direction: ASC
+    columnSize:
+      note.student_code: 90
+      file.name: 130
+      note.care_level: 95
+      formula.days_since_care: 100
+      note.description: 240
+  - type: table
+    name: 依班級檢視
+    filters:
+      and:
+        - note.status == "active"
+    groupBy:
+      property: class_ref
+      direction: ASC
+    order:
+      - student_code
+      - file.name
+      - care_level
+      - strengths
+      - last
+      - last_parent_contact
+      - guardian
+      - description
+    sort:
+      - property: student_code
+        direction: ASC
+  - type: table
+    name: 重點關注名單
+    filters:
+      and:
+        - note.status == "active"
+        - note.care_level != "normal"
+    order:
+      - student_code
+      - file.name
+      - class_ref
+      - care_level
+      - last
+      - last_parent_contact
+      - formula.days_since_parent
+      - description
+    sort:
+      - property: formula.days_since_care
+        direction: DESC
+  - type: cards
+    name: 優勢亮點卡片牆
+    filters:
+      and:
+        - note.status == "active"
+    image: note.cover
+    imageFit: contain
+    cardSize: 240
+    order:
+      - file.name
+      - class_ref
+      - strengths
+      - learning_style
+      - description
+    sort:
+      - property: student_code
+        direction: ASC

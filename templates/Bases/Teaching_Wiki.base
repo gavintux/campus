@@ -1,0 +1,66 @@
+filters:
+  and:
+    - file.ext == "md"
+    - file.inFolder("wiki")
+    - '!file.name.contains("Template")'
+    - file.tags.contains("campus/wisdom")
+properties:
+  file.name:
+    displayName: 智慧條目
+  note.domain:
+    displayName: 教育領域
+  note.grade_band:
+    displayName: 適用年段
+  note.status:
+    displayName: 成熟度
+  note.deidentified:
+    displayName: 已去識別化
+  note.topics:
+    displayName: 主題標籤
+  note.updated:
+    displayName: 更新日期
+  note.description:
+    displayName: 核心心法
+views:
+  - type: table
+    name: 依教育領域檢視
+    groupBy:
+      property: domain
+      direction: ASC
+    order:
+      - file.name
+      - grade_band
+      - status
+      - deidentified
+      - updated
+      - description
+    sort:
+      - property: updated
+        direction: DESC
+    columnSize:
+      file.name: 180
+      note.description: 280
+  - type: table
+    name: 常青教育智慧
+    filters:
+      and:
+        - note.status == "🌲"
+    order:
+      - file.name
+      - domain
+      - grade_band
+      - updated
+      - description
+    sort:
+      - property: updated
+        direction: DESC
+  - type: table
+    name: 待補去識別化檢查
+    filters:
+      and:
+        - note.deidentified != true
+    order:
+      - file.name
+      - domain
+      - updated
+      - description

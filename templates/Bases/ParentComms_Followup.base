@@ -1,0 +1,77 @@
+filters:
+  and:
+    - file.ext == "md"
+    - '!file.name.contains("Template")'
+    - note.categories.contains(link("ParentComms"))
+properties:
+  file.name:
+    displayName: 紀錄標題
+  note.student:
+    displayName: 學生
+  note.class_ref:
+    displayName: 班級
+  note.guardian:
+    displayName: 家長
+  note.channel:
+    displayName: 管道
+  note.comm_type:
+    displayName: 溝通類型
+  note.followup_status:
+    displayName: 追蹤狀態
+  note.followup_date:
+    displayName: 預計追蹤日
+  note.created:
+    displayName: 聯繫日期
+  note.description:
+    displayName: 共識摘要
+views:
+  - type: table
+    name: 待回覆與追蹤中
+    filters:
+      or:
+        - note.followup_status == "waiting_reply"
+        - note.followup_status == "tracking"
+    order:
+      - followup_date
+      - followup_status
+      - student
+      - guardian
+      - channel
+      - comm_type
+      - description
+    sort:
+      - property: followup_date
+        direction: ASC
+      - property: created
+        direction: DESC
+    columnSize:
+      note.student: 130
+      note.description: 260
+  - type: table
+    name: 全部親師紀錄
+    order:
+      - created
+      - student
+      - class_ref
+      - guardian
+      - channel
+      - comm_type
+      - followup_status
+      - description
+    sort:
+      - property: created
+        direction: DESC
+  - type: table
+    name: 依學生檢視
+    groupBy:
+      property: student
+      direction: ASC
+    order:
+      - created
+      - comm_type
+      - channel
+      - followup_status
+      - description
+    sort:
+      - property: created
+        direction: DESC

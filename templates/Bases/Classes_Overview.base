@@ -1,0 +1,63 @@
+filters:
+  and:
+    - file.ext == "md"
+    - '!file.name.contains("Template")'
+    - note.categories.contains(link("Classes"))
+properties:
+  file.name:
+    displayName: 班級
+  note.school_year:
+    displayName: 學期
+  note.grade:
+    displayName: 年級
+  note.role:
+    displayName: 任教身分
+  note.homeroom_teacher:
+    displayName: 該班導師
+  note.student_count:
+    displayName: 人數
+  note.subjects:
+    displayName: 任教科目
+  note.last:
+    displayName: 最近紀錄
+  note.status:
+    displayName: 狀態
+  note.description:
+    displayName: 班級特質
+views:
+  - type: table
+    name: 本學期任教班級
+    filters:
+      and:
+        - note.status == "active"
+    order:
+      - file.name
+      - school_year
+      - role
+      - subjects
+      - homeroom_teacher
+      - student_count
+      - last
+      - description
+    sort:
+      - property: grade
+        direction: ASC
+      - property: file.name
+        direction: ASC
+    columnSize:
+      file.name: 130
+      note.description: 260
+  - type: table
+    name: 歷年封存班級
+    filters:
+      and:
+        - note.status == "archived"
+    order:
+      - school_year
+      - file.name
+      - role
+      - student_count
+      - description
+    sort:
+      - property: school_year
+        direction: DESC

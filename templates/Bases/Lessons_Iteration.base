@@ -1,0 +1,88 @@
+filters:
+  and:
+    - file.ext == "md"
+    - '!file.name.contains("Template")'
+    - note.categories.contains(link("Lessons"))
+properties:
+  file.name:
+    displayName: 教案名稱
+  note.school_year:
+    displayName: 學期
+  note.grade:
+    displayName: 年級
+  note.semester:
+    displayName: 上下學期
+  note.subject:
+    displayName: 科目
+  note.publisher:
+    displayName: 版本
+  note.unit:
+    displayName: 單元
+  note.periods:
+    displayName: 節數
+  note.status:
+    displayName: 成熟度
+  note.needs_revision:
+    displayName: 待增修
+  note.last_taught:
+    displayName: 最近授課
+  note.description:
+    displayName: 教學核心
+views:
+  - type: table
+    name: 全部備課教案
+    groupBy:
+      property: subject
+      direction: ASC
+    order:
+      - file.name
+      - grade
+      - semester
+      - publisher
+      - unit
+      - periods
+      - status
+      - needs_revision
+      - last_taught
+      - description
+    sort:
+      - property: grade
+        direction: ASC
+      - property: unit
+        direction: ASC
+    columnSize:
+      file.name: 180
+      note.unit: 130
+      note.description: 240
+  - type: table
+    name: 待增修教案清單
+    filters:
+      and:
+        - note.needs_revision == true
+    order:
+      - file.name
+      - subject
+      - grade
+      - unit
+      - last_taught
+      - status
+      - description
+    sort:
+      - property: last_taught
+        direction: DESC
+  - type: table
+    name: 常青精修教案庫
+    filters:
+      and:
+        - note.status == "🌲"
+    order:
+      - file.name
+      - subject
+      - grade
+      - publisher
+      - unit
+      - last_taught
+      - description
+    sort:
+      - property: last_taught
+        direction: DESC
