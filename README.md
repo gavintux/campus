@@ -4,7 +4,7 @@
 >
 > 幫助老師輕鬆**備課與跨年增修教材**、下課 30 秒**隨手記下學生與班級狀況**、在復盤中將經驗**去識別化沉澱為一輩子的教育智慧**，更透過長期累積的師生與親師脈絡，給予每個孩子精準而有溫度的引導，**讓學生更認識自己、發展自己**。
 
-**快速導覽**：[核心理念與飛輪](#核心理念與教育智慧飛輪) · [新手 5 步驟無痛開箱](#新手-5-步驟無痛開箱指南) · [收錄 7 個 Campus Skills](#收錄-7-個-campus-skills-與-gavintuxskills-分工) · [導師 vs. 科任雙模式](#透過-teacherprofile-一鍵切換導師與科任模式) · [5 張教師儀表板 Bases](#5-張開箱即用教師-obsidian-bases-儀表板) · [學生個資與教育倫理紅線](#學生個資與教育倫理紅線必讀) · [倉庫結構](#倉庫結構-repository-layout)
+**快速導覽**：[核心理念與飛輪](#核心理念與教育智慧飛輪) · [新手 5 步驟無痛開箱](#新手-5-步驟無痛開箱指南) · [既有使用者升級指南](#既有使用者升級與版本更新指南-upgrading) · [收錄 7 個 Campus Skills](#收錄-7-個-campus-skills-與-gavintuxskills-分工) · [導師 vs. 科任雙模式](#透過-teacherprofile-一鍵切換導師與科任模式) · [5 張教師儀表板 Bases](#5-張開箱即用教師-obsidian-bases-儀表板) · [學生個資與教育倫理紅線](#學生個資與教育倫理紅線必讀) · [倉庫結構](#倉庫結構-repository-layout)
 
 ---
 
@@ -39,13 +39,21 @@ npx skills add gavintux/campus
 
 ---
 
-### 步驟 3：一鍵初始化 Campus Vault 目錄與 `agent.md` 權限紅線
-將以下 Prompt 貼給 AI Agent，自動補齊國小教師專用目錄並附加教育倫理與去識別化規則至 `agent.md`（若原本已依 `gavintux/skills` 初始化過 Vault，本步驟只會安全增量補齊，絕不覆蓋舊資料）：
+### 步驟 3：一鍵初始化標準 PARA × Karpathy LLM-Wiki × Campus 架構
+將以下 Prompt 完整貼給 AI Agent，一次建立符合 **[Karpathy LLM-Wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f)** 理念、標準 **PARA** 與 **國小教師隱私分層** 的完整 Vault 骨架（若原本已依 `gavintux/skills` 初始化過 Vault，本步驟只會安全增量補齊，絕不覆蓋舊資料）：
 
 ```text
-請在目前 Obsidian Vault 根目錄安全增量補齊 Campus 國小教師系統目錄架構（已存在者保留）：
+實作符合 Karpathy LLM-Wiki (https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) 理念的國小教師第二大腦系統，並適配標準 PARA 的 Obsidian Vault 目錄架構。
+
+請依照以下 4 個步驟逐步引導我完成初始化（已存在之目錄與個人筆記一律保留不覆蓋）：
+
+【步驟 1：建立完整 PARA × Campus Vault 目錄結構】
+檢查並建立以下目錄（僅補齊缺失部分）：
+- 00inbox/
 - 00inbox/campus/
+- 00inbox/cards/
 - 00inbox/_archive/campus/
+- 01專案/DailySummaries/
 - 01專案/115-1_備課教案/
 - 01專案/115-1_班級活動/
 - 02領域/AboutMe/Context/
@@ -53,19 +61,41 @@ npx skills add gavintux/campus
 - 02領域/班級經營/
 - 02領域/學生檔案/
 - 02領域/親師溝通/
+- 02領域/人脈名片/
+- 03資料/raw/
+- 03資料/Clippings/
 - 03資料/課綱與教材/
 - 03資料/研習與文獻/
+- 04檔案/
 - wiki/教學策略與迷思/
 - wiki/班級經營SOP/
 - wiki/學生輔導與親師心法/
+- wiki/概念/
+- wiki/綜合/
+- Daily/
+- Notes/
 - Templates/Campus/
 - Templates/Bases/
+- Attachment/cards/
 
-接著請協助我完成以下三件事：
+【步驟 2：建立核心規格檔 agent.md 與範本】
 1. 將 templates/Campus/ 與 templates/Bases/ 複製至 Vault 的 Templates/ 對應資料夾（不覆蓋既有同名檔）。
-2. 將 templates/Campus/agent-campus-snippet.md 的內容附加至 Vault 根目錄 agent.md（若無則新建）。
-3. 若尚未建立 02領域/AboutMe/Context/我的教師檔案.md 與 02領域/AboutMe/Judgment/我的教育理念與帶班原則.md，請從 Templates/Campus/ 對應範本建立，並問我 3 個問題（導師或科任、實名或座號代號模式、本學期任教班級與科目）幫我填好初始設定。
+2. 建立 Vault 根目錄 agent.md：
+   - 若根目錄尚無 agent.md：直接複製 templates/Campus/agent.md（完整包含 LLM-Wiki 10%–25% 濃縮注入、增量綜合、Notes/ 衝突避讓、YAML 溯源、index/log 同步與四級學生個資去識別化紅線）。
+   - 若根目錄已存在舊版 agent.md：將 templates/Campus/agent-campus-snippet.md 增量附加於文末。
+
+【步驟 3：初始化 LLM-Wiki 中樞檔案與教師個人檔案】
+1. 若尚無 wiki/index.md，從 templates/Campus/wiki-index-template.md 建立（填入今日日期）；若尚無 wiki/log.md，從 templates/Campus/wiki-log-template.md 建立。
+2. 若尚未建立 02領域/AboutMe/Context/我的教師檔案.md 與 02領域/AboutMe/Judgment/我的教育理念與帶班原則.md，請從 Templates/Campus/ 對應範本建立，並問我 3 個問題（導師或科任、實名或座號代號模式、本學期任教班級與學校願景）幫我填好初始設定。
+
+【步驟 4：LLM-Wiki 知識注入（Ingest）實戰示範】
+完成初始化後，模擬示範一次「將 03資料/研習與文獻/ 或 03資料/Clippings/ 內的一篇教育研習筆記」依 agent.md 規範提煉為去識別化條目（10%–25% 濃縮、YAML 溯源、`[[雙向連結]]`），並展示如何同步註冊回 wiki/index.md 與記錄於 wiki/log.md。
 ```
+
+> **LLM-Wiki 教師日常三動作**（由 [`agent.md`](./templates/Campus/agent.md) 規範，亦可搭配安裝 `wiki-manager` Skill 強化巡檢）：
+> - **Ingest（注入）**：把研習講義、教育專書筆記或網頁剪藏丟進 `03資料/研習與文獻/` 或 `03資料/Clippings/`（唯讀原檔），對 Agent 說「`幫我把這篇研習筆記注入 wiki`」，自動提煉 10%–25% 濃縮條目並同步更新 `wiki/index.md` 與 `wiki/log.md`。
+> - **Query（查智與反寫）**：備課或輔導遇卡關時，對 Agent 說「`從 wiki 查我之前整理過的分數迷思或親師降溫策略`」；若產生跨案例新架構，可反寫為 `wiki/綜合/` 新頁。
+> - **Lint（健康巡檢）**：期末或每月執行「`巡檢 wiki`」，自動檢查斷鏈、孤島條目、過期觀點與是否全數符合 `deidentified: true` 去識別化紅線。
 
 ---
 
@@ -151,9 +181,56 @@ npx skills add gavintux/campus
 
 ---
 
+## 既有使用者升級與版本更新指南 (Upgrading)
+
+當 `campus` 發佈新版本（例如新增 Skill、補齊 108 課綱索引、強化課程計畫工具或新增範本）時，請先檢視 [`CHANGELOG.md`](./CHANGELOG.md) 的異動摘要，再依以下 **4 步驟安全更新**，確保老師的學生檔案、親師脈絡、年度課程計畫與自訂範本完整保留：
+
+> [!TIP]
+> **程式層與筆記資料層完全分離**：Skills 與內建 108 課綱索引安裝於 `.agents/skills/`，與你的 Obsidian 筆記（`00inbox/`、`01專案/`、`02領域/`、`03資料/`、`04檔案/`、`wiki/`、`Daily/`、`Notes/`）完全獨立；所有腳本對新版本追加的 YAML 屬性皆採**向下相容設計**（舊檔缺新欄位會自動使用預設值，不會報錯）。
+
+### 1. 更新前安全備份（約 30 秒）
+- 確認 Obsidian Sync 或私人雲端硬碟已完成同步，或將整個 Vault 壓縮備份一份至安全位置（含學生實名資料之 Vault **嚴禁**推送至公開 Git 倉庫）。
+
+### 2. 更新既有 Skills 並補裝新加入的 Skills
+擇一方式執行即可：
+
+- **方式 A｜請 AI Agent 協助更新（最推薦）**：
+  在你的 Vault 工作區對 Agent 輸入：
+  ```text
+  幫我將 gavintux/campus（與 gavintux/skills）的所有 skills 更新到最新版，並補裝新版新增的 skills；更新過程請絕對不要覆蓋我的筆記、Templates 與 agent.md。
+  ```
+- **方式 B｜終端機 `npx skills` 指令**：
+  ```bash
+  # 1. 更新所有「原本已安裝」的 Skills 至最新版本
+  npx skills update
+
+  # 2. 補裝倉庫「新加入」的 Skill（例如新版新增的 campus-curriculum-plan）
+  npx skills add gavintux/campus
+  ```
+  > 注意：`npx skills update` 只會更新原本已安裝的 Skills；若 [`CHANGELOG.md`](./CHANGELOG.md) 標註有 `🆕 新增 Skill`，務必再執行一次 `npx skills add gavintux/campus` 補裝。
+
+### 3. 安全增量補齊新範本、Bases 與 LLM-Wiki 骨架（絕不覆蓋舊檔）
+- **增量補齊新範本與 Bases**：在終端機加上 `-n`（no-clobber，略過同名既有檔，保留你修改過的範本）：
+  ```bash
+  cp -rn /path/to/campus/templates/. "/path/to/CampusVault/Templates/"
+  ```
+- **補齊缺少的目錄或 LLM-Wiki 中樞檔**：若舊版 Vault 尚未建立 `wiki/index.md`、`wiki/log.md` 或新目錄，可請 Agent 依本文件「步驟 3」僅補齊缺少項目（已存在檔案保留不覆蓋）。
+- **客製化防衝突建議**：請將個人與校本規則寫在 Vault 根目錄 `agent.md` 與 `02領域/AboutMe/`，避免直接修改 `.agents/skills/campus-*/SKILL.md`，日後每次升級皆可無痛覆蓋更新。
+
+### 4. 升級後 30 秒唯讀快檢（不動任何筆記）
+執行不改動檔案的唯讀指令，確認新版腳本與 108 課綱索引已生效：
+```bash
+python3 .agents/skills/campus-lesson-prep/scripts/lookup_curriculum.py --list-subjects
+python3 .agents/skills/campus-curriculum-plan/scripts/curriculum_plan_tool.py --help
+python3 .agents/skills/campus-student-log/scripts/find_student.py --vault "." --query ""
+```
+
+---
+
 ## 倉庫結構 (Repository Layout)
 
 ```text
+├── CHANGELOG.md                              # 版本演進紀錄與升級異動清單
 ├── LICENSE
 ├── README.md
 ├── .gitignore                                # 含學生與親師實名目錄防呆忽略規則
@@ -171,7 +248,7 @@ npx skills add gavintux/campus
 │   ├── campus-student-insight/               # 學生縱貫畫像、自我覺察引導卡與去罐頭評語
 │   └── campus-teaching-review/               # 週／段考／期末復盤與去識別化 wiki 智慧蒸餾
 └── templates/
-    ├── Campus/                               # 12 份教師範本（含 108 課綱正式教案、校訂課程與總體課程計畫）＋agent-campus-snippet.md 規範
+    ├── Campus/                               # 16 份教師與 LLM-Wiki 範本（含完整版 agent.md、wiki index/log、108 課綱教案與校訂課程計畫）
     └── Bases/                                # 5 張開箱即用教師 Obsidian Bases 儀表板
 ```
 
@@ -180,3 +257,15 @@ npx skills add gavintux/campus
 ## 授權條款 (License)
 
 本專案採用 [MIT License](./LICENSE) 釋出，歡迎所有教育夥伴自由使用、調整與分享。
+
+---
+
+## 📮 聯絡與贊助 (Support)
+
+如果您喜歡這套 Campus 國小教師 Obsidian Skills，歡迎透過以下方式聯繫作者或給予支持：
+
+* **作者**: Linkc
+* **個人網站**: [Linkc Portal](https://gavintux.github.io/yi/)
+* **Blog**: [Linkc's Blog](https://2blog.ilc.edu.tw/linkc/)
+
+<a href="https://www.buymeacoffee.com/gavintux" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" style="height: 60px !important;width: 217px !important;" ></a>
