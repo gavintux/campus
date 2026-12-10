@@ -4,7 +4,7 @@
 >
 > 幫助老師輕鬆**備課與跨年增修教材**、下課 30 秒**隨手記下學生與班級狀況**、在復盤中將經驗**去識別化沉澱為一輩子的教育智慧**，更透過長期累積的師生與親師脈絡，給予每個孩子精準而有溫度的引導，**讓學生更認識自己、發展自己**。
 
-**快速導覽**：[核心理念與飛輪](#核心理念與教育智慧飛輪) · [新手 5 步驟無痛開箱](#新手-5-步驟無痛開箱指南) · [收錄 6 個 Campus Skills](#收錄-6-個-campus-skills-與-gavintuxskills-分工) · [導師 vs. 科任雙模式](#透過-teacherprofile-一鍵切換導師與科任模式) · [5 張教師儀表板 Bases](#5-張開箱即用教師-obsidian-bases-儀表板) · [學生個資與教育倫理紅線](#學生個資與教育倫理紅線必讀) · [倉庫結構](#倉庫結構-repository-layout)
+**快速導覽**：[核心理念與飛輪](#核心理念與教育智慧飛輪) · [新手 5 步驟無痛開箱](#新手-5-步驟無痛開箱指南) · [收錄 7 個 Campus Skills](#收錄-7-個-campus-skills-與-gavintuxskills-分工) · [導師 vs. 科任雙模式](#透過-teacherprofile-一鍵切換導師與科任模式) · [5 張教師儀表板 Bases](#5-張開箱即用教師-obsidian-bases-儀表板) · [學生個資與教育倫理紅線](#學生個資與教育倫理紅線必讀) · [倉庫結構](#倉庫結構-repository-layout)
 
 ---
 
@@ -29,10 +29,10 @@
 
 ---
 
-### 步驟 2：安裝本倉庫的 6 個 Campus Skills
-在你的 Vault 目錄下安裝 `campus` 的 6 個教師專屬 Skills（可依你的 GitHub 倉庫位址或本機路徑安裝）：
+### 步驟 2：安裝本倉庫的 7 個 Campus Skills
+在你的 Vault 目錄下安裝 `campus` 的 7 個教師專屬 Skills（可依你的 GitHub 倉庫位址或本機路徑安裝）：
 ```bash
-# 從本倉庫安裝全部 6 個 Campus Skills
+# 從本倉庫安裝全部 7 個 Campus Skills
 npx skills add gavintux/campus
 ```
 > 若是在本機測試，亦可直接將本倉庫 `skills/campus-*` 複製至 Vault 的 `.agents/skills/` 目錄。
@@ -87,14 +87,15 @@ npx skills add gavintux/campus
 
 ---
 
-## 收錄 6 個 Campus Skills 與 `gavintux/skills` 分工
+## 收錄 7 個 Campus Skills 與 `gavintux/skills` 分工
 
 ### Campus 教師專屬 Skills（本倉庫）
 
 | Skill | 職責定位 | 常用觸發指令 |
 | :--- | :--- | :--- |
 | **[`campus-quick-capture`](./skills/campus-quick-capture/SKILL.md)** | 課間 30 秒隨記彙整與**多點分流**（含學生名冊同音校準與安全封存） | `整理課間隨記`、`記一下剛才上課` |
-| **[`campus-lesson-prep`](./skills/campus-lesson-prep/SKILL.md)** | 國小智慧備課、教案起草、跨學期教材增修、科任多班進度表與課後微復盤 | `備課 五上分數除法`、`增修教案`、`課後微復盤` |
+| **[`campus-lesson-prep`](./skills/campus-lesson-prep/SKILL.md)** | 國小智慧備課、108 課綱正式教案與**跨領域校訂（彈性學習）課程規劃**（內建國小 11 科＋19 議題零幻覺課綱索引與選用《課程手冊》深度摘錄）、跨學期教材增修與科任多班進度表 | `備課 五上分數除法`、`寫正式教案`、`編寫校訂課程`、`增修教案` |
+| **[`campus-curriculum-plan`](./skills/campus-curriculum-plan/SKILL.md)** | **學校年度總體課程計畫管理**：匯入既有計畫 CSV、依 108 總綱表 4 檢核 1–6 年級法定節數與校訂缺漏、滾動升版至下學年度，並匯出**送審彙整包（MD＋CSV）**與**校網公告頁（獨立 HTML）** | `匯入課程計畫`、`檢核領域節數`、`升版下年度課程計畫`、`匯出課程計畫送審` |
 | **[`campus-student-log`](./skills/campus-student-log/SKILL.md)** | 開學名冊 CSV 批次建檔、優勢視角觀察與師生晤談追加、科任→導師課堂回報 | `批次匯入學生名冊`、`記錄學生觀察`、`整理給導師的回報` |
 | **[`campus-parent-comm`](./skills/campus-parent-comm/SKILL.md)** | 親師溝通副駕駛（情緒降溫＋多語氣去官腔草稿）、班級週報與家校追蹤留痕 | `幫我回這則家長訊息`、`寫本週班級週報` |
 | **[`campus-student-insight`](./skills/campus-student-insight/SKILL.md)** | 學生縱貫成長畫像、**給孩子的自我覺察對話引導卡**、親師會談懶人包、去罐頭期末評語 | `分析學生 王小明`、`產出學生引導卡`、`寫期末評語` |
@@ -158,17 +159,19 @@ npx skills add gavintux/campus
 ├── .gitignore                                # 含學生與親師實名目錄防呆忽略規則
 ├── examples/                                 # 5 分鐘開箱體驗匿名範例
 │   ├── demo-roster.csv                       # 3 位虛擬國小學生名冊（CSV 批次匯入範本）
+│   ├── demo-curriculum-plan.csv              # 國小 1–6 年級年度課程計畫匯入範例（含部定節數與校訂課程）
 │   ├── sample-lesson.md                      # 五上數學分數除法範例教案
 │   └── sample-capture.md                     # 課間多點分流隨記範例（含語音同音測試）
 ├── skills/
+│   ├── campus-curriculum-plan/               # 學校年度課程計畫匯入、108 總綱節數檢核、升版與送審／公告匯出
 │   ├── campus-quick-capture/                 # 課間隨記彙整與多點分流（含掃描與封存腳本）
-│   ├── campus-lesson-prep/                   # 國小備課、跨學期教材增修與課後微復盤
+│   ├── campus-lesson-prep/                   # 國小備課、跨學期教材增修與課後微復盤（內建 108 課綱精煉庫與查詢腳本）
 │   ├── campus-student-log/                   # CSV 名冊批次建檔、優勢觀察與科任回報（含匯入／搜尋腳本）
 │   ├── campus-parent-comm/                   # 親師溝通副駕駛、班級週報與追蹤留痕
 │   ├── campus-student-insight/               # 學生縱貫畫像、自我覺察引導卡與去罐頭評語
 │   └── campus-teaching-review/               # 週／段考／期末復盤與去識別化 wiki 智慧蒸餾
 └── templates/
-    ├── Campus/                               # 9 份教師範本＋agent-campus-snippet.md 規範
+    ├── Campus/                               # 12 份教師範本（含 108 課綱正式教案、校訂課程與總體課程計畫）＋agent-campus-snippet.md 規範
     └── Bases/                                # 5 張開箱即用教師 Obsidian Bases 儀表板
 ```
 
